@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float _velocity_x = 5f;
-    [SerializeField] private float _velocity_y = 10f;
+    [SerializeField] private float _velocity_y = 20f;
     private Rigidbody2D _rb;
     public Collider2D collider2d;
     public SpriteRenderer spriteRenderer;
@@ -18,6 +19,7 @@ public class PlayerController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        isGrounded = true;
         _rb = GetComponent<Rigidbody2D>();
         collider2d = GetComponent<Collider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -48,8 +50,14 @@ public class PlayerController : MonoBehaviour
         vy = Input.GetAxis("Vertical");
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
-            _rb.AddForce(new Vector2(0f, _velocity_y));
+            move.y = _velocity_y;
+            animator.SetBool("jumping", true);
             isGrounded = false;
+        }
+        else if (Math.Abs(_rb.velocity.y) < 0.01f)
+        {
+            isGrounded = true;
+            move.y = 0;
         }
         else
         {
@@ -60,6 +68,7 @@ public class PlayerController : MonoBehaviour
 
     void OnCollisionEnter2D()
     {
+        animator.SetBool("jumping", false);
         isGrounded = true;
     }
 }
