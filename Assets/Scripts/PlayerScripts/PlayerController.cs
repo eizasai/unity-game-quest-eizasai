@@ -71,4 +71,11 @@ public class PlayerController : MonoBehaviour
         animator.SetBool("jumping", false);
         isGrounded = true;
     }
+
+    public void LiftPlayer()
+    {
+        _rb.velocity = new Vector2(_rb.velocity[0], _velocity_y);
+        isGrounded = false;
+        animator.SetBool("jumping", true);
+    }
 }

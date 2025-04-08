@@ -5,10 +5,12 @@ using UnityEngine;
 
 public class DeathScript : MonoBehaviour
 {
+    private Transform player;
     // Start is called before the first frame update
     void Start()
     {
-        
+        GameObject plr = GameObject.FindWithTag("Player");
+        player = plr.transform;
     }
 
     // Update is called once per frame
@@ -22,7 +24,12 @@ public class DeathScript : MonoBehaviour
         var player = collision.gameObject.GetComponent<PlayerRespawn>();
         if (player != null)
         {
-            player.Respawn();
+            Invoke("RespawnPlayer", 0.1f);
         }
+    }
+
+    void RespawnPlayer()
+    {
+        player.GetComponent<PlayerRespawn>().Respawn();
     }
 }
