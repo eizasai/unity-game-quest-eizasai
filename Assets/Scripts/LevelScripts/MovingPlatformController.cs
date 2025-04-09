@@ -8,6 +8,9 @@ public class MovingPlatformController : MonoBehaviour
     public Animator animator;
     public float time;
     private Rigidbody2D rigidBody2D;
+    public float move_time;
+    public float speed;
+    public Vector2 direction;
     // Start is called before the first frame update
     void Start()
     {
@@ -21,6 +24,34 @@ public class MovingPlatformController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (Time.time - time > move_time)
+        {
+            time = Time.time;
+            direction = InvertVector(direction);
+        }
+        rigidBody2D.velocity = speed * direction;
+    }
+
+    private Vector2 InvertVector(Vector2 vector3) {
+        return new Vector2(-vector3[0], -vector3[1]);
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        var player = collision.gameObject;
+        if (player != null && player.tag.Equals("Player"))
+        {
+            player.transform.GetComponent<PlayerController>().playerOnPlatform = true;
+            player.transform.SetParent(transform);
+        }
+    }
+    void OnCollisionExit2D(Collision2D other)
+    {
+        var player = other.gameObject;
+        if (player != null && player.tag.Equals("Player"))
+        {
+            player.transform.GetComponent<PlayerController>().playerOnPlatform = false;
+            player.transform.SetParent(null);
+        }
     }
 }

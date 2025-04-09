@@ -19,15 +19,6 @@ public class DeathScript : MonoBehaviour
         
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        var player = collision.gameObject.GetComponent<PlayerRespawn>();
-        if (player != null)
-        {
-            Invoke("RespawnPlayer", 0.1f);
-        }
-    }
-
     void OnTriggerEnter2D(Collider2D collision) 
     {
         var player = collision.gameObject.GetComponent<PlayerRespawn>();

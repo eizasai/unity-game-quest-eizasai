@@ -12,6 +12,8 @@ public class PlayerController : MonoBehaviour
     public SpriteRenderer spriteRenderer;
     public Animator animator;
     public bool isGrounded;
+    public bool playerOnPlatform;
+    public bool playerPushed;
     Vector2 move;
     float vx;
     float vy;
@@ -19,6 +21,7 @@ public class PlayerController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        playerOnPlatform = false;
         isGrounded = true;
         _rb = GetComponent<Rigidbody2D>();
         collider2d = GetComponent<Collider2D>();
@@ -30,7 +33,12 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         vx = Input.GetAxis("Horizontal");
-        if (vx > 0.01f) 
+        if (playerPushed)
+        {
+            move.x = _rb.velocity.x;
+            animator.SetBool("running", false);
+        }
+        else if (vx > 0.01f) 
         {
             spriteRenderer.flipX = false;
             move.x = _velocity_x;
@@ -42,10 +50,15 @@ public class PlayerController : MonoBehaviour
             move.x = -_velocity_x;
             animator.SetBool("running", true);
         }
+        else if (playerOnPlatform)
+        {
+            move.x = transform.parent.transform.GetComponent<Rigidbody2D>().velocity.x;
+            animator.SetBool("running", false);
+        }
         else 
         {
+            move.x = 0f;
             animator.SetBool("running", false);
-            move.x = 0;
         }
         vy = Input.GetAxis("Vertical");
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
@@ -56,12 +69,19 @@ public class PlayerController : MonoBehaviour
         }
         else if (Math.Abs(_rb.velocity.y) < 0.01f)
         {
+            move.y = _rb.velocity.y;
             isGrounded = true;
-            move.y = 0;
+            animator.SetBool("jumping", false);
+        }
+        else if (Math.Abs(_rb.velocity.y) > 0.01f)
+        {
+            move.y = _rb.velocity.y;
+            isGrounded = false;
+            animator.SetBool("jumping", true);
         }
         else
         {
-            move.y = _rb.velocity[1];
+            move.y = _rb.velocity.y;
         }
         _rb.velocity = move;
     }   
@@ -72,10 +92,8 @@ public class PlayerController : MonoBehaviour
         isGrounded = true;
     }
 
-    public void LiftPlayer()
+    public void PushPlayer(Vector2 velocity_change)
     {
-        _rb.velocity = new Vector2(_rb.velocity[0], _velocity_y);
-        isGrounded = false;
-        animator.SetBool("jumping", true);
+        _rb.velocity = velocity_change;
     }
 }
