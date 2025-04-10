@@ -11,7 +11,7 @@ public class RespawnPointController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        currentRespawnPoint = new Vector3(-7.5f, -1.5f, 0f);
+        currentRespawnPoint = player.position;
     }
 
     // Update is called once per frame

@@ -54,6 +54,9 @@ public class FanController : MonoBehaviour
     void OnTriggerExit2D(Collider2D other)
     {
         var player = other.gameObject.GetComponent<PlayerController>();
-        player.playerPushed = false;
+        if (player != null)
+        {
+            player.playerPushed = false;
+        }
     }
 }

@@ -36,13 +36,16 @@ public class MovingPlatformController : MonoBehaviour
         return new Vector2(-vector3[0], -vector3[1]);
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnCollisionStay2D(Collision2D collision)
     {
         var player = collision.gameObject;
         if (player != null && player.tag.Equals("Player"))
         {
-            player.transform.GetComponent<PlayerController>().playerOnPlatform = true;
-            player.transform.SetParent(transform);
+            if (player.transform.position[1] - transform.position[1] > 1.6 && !player.GetComponent<PlayerController>().playerJumped) 
+            {
+                player.transform.GetComponent<PlayerController>().playerOnPlatform = true;
+                player.transform.SetParent(transform);
+            }
         }
     }
     void OnCollisionExit2D(Collision2D other)

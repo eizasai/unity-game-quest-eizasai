@@ -27,6 +27,18 @@ public class FireController : MonoBehaviour
         {
             on = true;
             animator.SetBool("on", true);
+            Invoke("EnableFire", 1f);
         }
+    }
+
+    public void EnableFire()
+    {
+        transform.GetComponent<CapsuleCollider2D>().enabled = true;
+    }
+
+    public void DisableFire()
+    {
+        on = false;
+        animator.SetBool("on", false);
     }
 }

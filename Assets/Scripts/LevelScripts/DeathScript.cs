@@ -30,5 +30,6 @@ public class DeathScript : MonoBehaviour
     void RespawnPlayer()
     {
         player.GetComponent<PlayerRespawn>().Respawn();
+        AudioSource.PlayClipAtPoint(player.GetComponent<AudioSource>().clip , player.position);
     }
 }
